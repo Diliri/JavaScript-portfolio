@@ -1179,6 +1179,17 @@ const getLightStrongHeroNamesSorted = (list) =>
 // 1. Напиши функцію, яка повертає масив з імен та довжиною рядка occupation для
 //    кожного героя. Відфільтруй лише тих, у кого occupation довше ніж 10 символів.
 //    Відсортуй результат за довжиною occupation.
+const getLongOccupationHeroes = (list) =>
+  list
+    .map((hero) => {
+      const occupation = hero.work.occupation ?? "";
+      return {
+        name: hero.name,
+        occupationLength: occupation.length,
+      };
+    })
+    .filter((item) => item.occupationLength > 10)
+    .toSorted((a, b) => a.occupationLength - b.occupationLength);
 // 1. Напиши функцію, яка повертає масив імен героїв, які входять до складу груп
 //    (groupAffiliation містить не порожній рядок), та мають alignment === 'good'.
 //    Відсортуй результат за алфавітом.
