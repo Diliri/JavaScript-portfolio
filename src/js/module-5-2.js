@@ -1193,6 +1193,15 @@ const getLongOccupationHeroes = (list) =>
 // 1. Напиши функцію, яка повертає масив імен героїв, які входять до складу груп
 //    (groupAffiliation містить не порожній рядок), та мають alignment === 'good'.
 //    Відсортуй результат за алфавітом.
+const getGoodGroupedHeroNamesSorted = (list) =>
+  list
+    .filter((hero) => {
+      const affiliation = hero.connections.groupAffiliation?.trim() ?? "";
+      const hasGroup = affiliation.length > 0 && affiliation !== "-";
+      return hasGroup && hero.biography.alignment === "good";
+    })
+    .map((hero) => hero.name)
+    .toSorted((a, b) => a.localeCompare(b));
 
 //?===================================================================
 //?===================================================================
