@@ -1453,10 +1453,17 @@ const books = [
 ];
 
 // 1. Знайти всі книги жанру 'Fantasy'.
+const getAllFantasyBooks = books.filter((book) => book.genre === "Fantasy");
 // 1. Знайти всі книги, видані після 2000 року.
+const getAllNewBooks = books.filter((book) => book.year > 2000);
 // 1. Знайти всі книги, автором яких є 'Fyodor Dostoevsky'.
+const getAllDostoevskyBooks = books.filter(
+  (book) => book.author === "Fyodor Dostoevsky"
+);
 // 1. Знайти всі книги з ціною меншою ніж 10 доларів.
+const getAllCheapBooks = books.filter((book) => book.price < 10);
 // 1. Знайти всі книги з рейтингом 4.8 і вище.
+const getAllRatingBooks = books.filter((book) => book.rating >= 4.8);
 // 1. Знайти всі книги жанру 'Romance' та з ціною меншою ніж 8 доларів.
 // 1. Знайти всі книги, видані до 1900 року.
 // 1. Знайти всі книги, що містять слово 'and' у назві.
