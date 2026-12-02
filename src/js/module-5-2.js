@@ -1465,11 +1465,23 @@ const getAllCheapBooks = books.filter((book) => book.price < 10);
 // 1. Знайти всі книги з рейтингом 4.8 і вище.
 const getAllRatingBooks = books.filter((book) => book.rating >= 4.8);
 // 1. Знайти всі книги жанру 'Romance' та з ціною меншою ніж 8 доларів.
+const getAllCheapRomanceBooks = books.filter(
+  (book) => book.genre === "Romance" && book.price < 8
+);
 // 1. Знайти всі книги, видані до 1900 року.
+const getAllOldBooks = books.filter((book) => book.year < 1900);
 // 1. Знайти всі книги, що містять слово 'and' у назві.
+const getAllBooksWithWordAND = books.filter((book) =>
+  book.title.toLowerCase().includes("and")
+);
 // 1. Знайти всі книги, автором яких є 'J.R.R. Tolkien'.
+const getAllTolkiensBooks = books.filter(
+  (book) => book.author === "J.R.R. Tolkien"
+);
 // 1. Знайти всі книги жанру 'Historical' з рейтингом вище 4.7.
-
+const getAllGoodHistoricalBooks = books.filter(
+  (book) => book.genre === "Historical" && book.rating > 4.7
+);
 // ---
 
 // 1. Знайти першу книгу жанру 'Fantasy'.
