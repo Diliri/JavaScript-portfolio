@@ -1485,16 +1485,35 @@ const getAllGoodHistoricalBooks = books.filter(
 // ---
 
 // 1. Знайти першу книгу жанру 'Fantasy'.
+const getFirstFantasyBook = books.find((book) => book.genre === "Fantasy");
 // 1. Знайти першу книгу, видану після 2000 року.
+const getFirstNewBook = books.find((book) => book.year > 2000);
 // 1. Знайти першу книгу, автором якої є 'Fyodor Dostoevsky'.
+const getFirstDostoevskyBook = books.find(
+  (book) => book.author === "Fyodor Dostoevsky"
+);
 // 1. Знайти першу книгу з ціною меншою ніж 10 доларів.
+const getFirstCheapBook = books.find((book) => book.price < 10);
 // 1. Знайти першу книгу з рейтингом 4.8 і вище.
+const getFirstRatingBook = books.find((book) => book.rating >= 4.8);
 // 1. Знайти першу книгу жанру 'Romance' з ціною меншою ніж 8 доларів.
+const getFirstCheapRomanceBook = books.find(
+  (book) => book.genre === "Romance" && book.price < 8
+);
 // 1. Знайти першу книгу, видану до 1900 року.
+const getFirstOldBook = books.find((book) => book.year < 1900);
 // 1. Знайти першу книгу, що містить слово 'and' у назві.
+const getFirstBookWithWordAND = books.find((book) =>
+  book.title.toLowerCase().includes("and")
+);
 // 1. Знайти першу книгу, автором якої є 'J.R.R. Tolkien'.
+const getFirstTolkiensBook = books.find(
+  (book) => book.author === "J.R.R. Tolkien"
+);
 // 1. Знайти першу книгу жанру 'Historical' з рейтингом вище 4.7.
-
+const getFirstGoodHistoricalBook = books.find(
+  (book) => book.genre === "Historical" && book.rating > 4.7
+);
 // ---
 
 // 1. Чи є в масиві хоча б одна книга жанру 'Fantasy'?
