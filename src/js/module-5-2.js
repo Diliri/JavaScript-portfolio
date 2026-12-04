@@ -1517,16 +1517,35 @@ const getFirstGoodHistoricalBook = books.find(
 // ---
 
 // 1. Чи є в масиві хоча б одна книга жанру 'Fantasy'?
+const isSomeFantasyBook = books.some((book) => book.genre === "Fantasy");
 // 1. Чи є в масиві хоча б одна книга, видана після 2000 року?
+const isSomeNewBook = books.some((book) => book.year > 2000);
 // 1. Чи є в масиві хоча б одна книга, автором якої є 'Fyodor Dostoevsky'?
+const isSomeDostoevskyBook = books.some(
+  (book) => book.author === "Fyodor Dostoevsky"
+);
 // 1. Чи є в масиві хоча б одна книга з ціною меншою ніж 10 доларів?
+const isSomeCheapBook = books.some((book) => book.price < 10);
 // 1. Чи є в масиві хоча б одна книга з рейтингом 4.8 і вище?
+const isSomeRatingBook = books.some((book) => book.rating >= 4.8);
 // 1. Чи є в масиві хоча б одна книга жанру 'Romance' з ціною меншою ніж 8 доларів?
+const isSomeCheapRomanceBook = books.some(
+  (book) => book.genre === "Romance" && book.price < 8
+);
 // 1. Чи є в масиві хоча б одна книга, видана до 1900 року?
+const isSomeOldBook = books.some((book) => book.year < 1900);
 // 1. Чи є в масиві хоча б одна книга, що містить слово 'and' у назві?
+const isSomeBookWithWordAND = books.some((book) =>
+  book.title.toLowerCase().includes("and")
+);
 // 1. Чи є в масиві хоча б одна книга, автором якої є 'J.R.R. Tolkien'?
+const isSomeTolkiensBook = books.some(
+  (book) => book.author === "J.R.R. Tolkien"
+);
 // 1. Чи є в масиві хоча б одна книга жанру 'Historical' з рейтингом вище 4.7?
-
+const isSomeGoodHistoricalBook = books.some(
+  (book) => book.genre === "Historical" && book.rating > 4.7
+);
 // ---
 
 // 1. Чи всі книги в масиві мають рейтинг 4.5 і вище?
