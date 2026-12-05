@@ -1549,16 +1549,41 @@ const isSomeGoodHistoricalBook = books.some(
 // ---
 
 // 1. Чи всі книги в масиві мають рейтинг 4.5 і вище?
+const isEveryRatingBookMoreThan4AndAHalf = books.every(
+  (book) => book.rating >= 4.5
+);
 // 1. Чи всі книги в масиві коштують менше 20 доларів?
+const isEveryBookLessThan20Dollars = books.every((book) => book.price < 20);
 // 1. Чи всі книги в масиві видані після 1950 року?
+const isEveryBookEditedAfter1950 = books.every((book) => book.year > 1950);
 // 1. Чи всі книги в масиві є жанру 'Fiction'?
+const isEveryFictionBook = books.every((book) => book.genre === "Fiction");
 // 1. Чи всі книги в масиві мають автора з ім'ям, що починається на 'J'?
-// 1. Чи всі книги в масиві є жанру 'Romance' з ціною меншою ніж 15 доларів?
+const isEveryBookStartsWithJ = books.every((book) =>
+  book.author.toLocaleLowerCase().startsWith("j")
+);
+// 1. Чи всі книги в масиві жанру 'Romance' з ціною меншою ніж 15 доларів?
+const isEveryRomanceBookLessThan15Dollars = books.every(
+  (book) => book.genre === "Romance" && book.price < 15
+);
 // 1. Чи всі книги в масиві видані до 2000 року?
+const isEveryOldBook = books.every((book) => book.year < 2000);
 // 1. Чи всі книги в масиві мають слово 'the' у назві?
-// 1. Чи всі книги в масиві мають рейтинг вище 4.0?
-// 1. Чи всі книги в масиві є жанру 'Adventure'?
+const isEveryBookWithWordTHE = books.every((book) =>
+  book.title.toLowerCase().includes("the")
+);
+// const isEveryBookWithWordTHE = books.every((book) =>
+//   /\bthe\b/i.test(book.title)
+// );
+// • /.../ — позначає початок і кінець регулярного виразу (RegExp).
+// • \b — межа слова (гарантує, що "the" є окремим словом, а не частиною "there" чи "mother").
+// • i — прапорець, який ігнорує регістр (знайде "The", "THE", "the"), тому викликати .toLowerCase() більше не потрібно.
+// • .test(book.title) — перевіряє рядок і повертає true або false.
 
+// 1. Чи всі книги в масиві мають рейтинг вище 4.0?
+const isEveryRatingBookMoreThan4 = books.every((book) => book.rating > 4);
+// 1. Чи всі книги в масиві є жанру 'Adventure'?
+const isEveryAdvantureBook = books.every((book) => book.genre === "Adventure");
 // ---
 
 // 1. Отримати масив назв всіх книжок.
