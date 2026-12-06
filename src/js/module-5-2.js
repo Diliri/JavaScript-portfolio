@@ -1587,15 +1587,40 @@ const isEveryAdvantureBook = books.every((book) => book.genre === "Adventure");
 // ---
 
 // 1. Отримати масив назв всіх книжок.
+const getAllBooksNames = books.map((book) => book.title);
 // 1. Отримати масив авторів всіх книжок.
+const getAllBooksAuthors = books.map((book) => book.author);
 // 1. Створити масив об'єктів, які містять лише назву та автора кожної книжки.
+const getAllTitlesAndAuthors = books.map((book) => ({
+  title: book.title,
+  author: book.author,
+}));
 // 1. Створити масив цін всіх книжок з подвоєною вартістю.
+const getAllBookTwicedPrices = books.map((book) => book.price * 2);
 // 1. Створити масив років видання всіх книжок з доданими 5 роками до кожного.
+const getBooksYearsPlusFive = books.map((book) => book.year + 5);
 // 1. Створити масив об'єктів, які містять назву книжки та її рейтинг у відсотках
 //    (помножений на 10).
+const getBooksTitleAndRatingPercent = books.map((book) => ({
+  title: book.title,
+  ratingPercent: book.rating * 10,
+}));
 // 1. Створити масив об'єктів, де назва книжки буде в верхньому регістрі.
+const getBooksWithUppercaseTitle = books.map((book) => ({
+  ...book,
+  title: book.title.toUpperCase(),
+}));
+// Чому саме так
+// Не втрачаються інші поля книги: якщо просто повернути { title: book.title.toUpperCase() }, зникнуть author, year, genre, price і rating. Оператор ...book спочатку копіює всі наявні властивості об'єкта книги в новий об'єкт.
+
+// Порядок ключів у літералі об'єкта важливий: title: book.title.toUpperCase() стоїть після ...book, тому воно перезаписує саме title у новому об'єкті. Якби написати title до ...book, то ...book перезаписало б його назад на стару назву.
+
+// Без мутації вихідних даних: якби ми написали book.title = book.title.toUpperCase(); return book;, ми б змінили об'єкти всередині самого books. Через { ...book, title: ... } створюється новий об'єкт на кожній ітерації map.
 // 1. Створити масив рядків, що містять інформацію про кожну книжку в форматі
 //    "назва - автор".
+const getBooksTitleAndAuthorStrings = books.map(
+  (book) => `${book.title} - ${book.author}`
+);
 // 1. Створити масив об'єктів, де кожна книжка буде мати нове поле `discountPrice`,
 //    що дорівнює ціні зі знижкою 10%.
 // 1. Створити масив об'єктів, що містять назву книжки та її ціну з доданим
