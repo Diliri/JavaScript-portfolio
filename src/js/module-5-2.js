@@ -1623,14 +1623,38 @@ const getBooksTitleAndAuthorStrings = books.map(
 );
 // 1. Створити масив об'єктів, де кожна книжка буде мати нове поле `discountPrice`,
 //    що дорівнює ціні зі знижкою 10%.
+const addBooksWithDiscountPrice = books.map((book) => ({
+  ...book,
+  discountPrice: book.price * 0.9,
+}));
 // 1. Створити масив об'єктів, що містять назву книжки та її ціну з доданим
 //    податком 15%.
+const addTaxToBooksPrice = books.map((book) => ({
+  title: book.title,
+  priceWithTax: Number((book.price * 1.15).toFixed(2)),
+}));
 // 1. Створити масив назв книжок, які видані після 2000 року.
+const getBooksAfter2000year = books
+  .filter((book) => book.year > 2000)
+  .map((book) => book.title);
 // 1. Створити масив об'єктів, де кожна книжка буде мати нове поле `isClassic`, що
 //    дорівнює `true`, якщо книжка видана до 1950 року.
+const addClassicFlagToBooks = books.map((book) => ({
+  ...book,
+  isClassic: book.year < 1950,
+}));
 // 1. Отримати масив жанрів всіх книжок у верхньому регістрі.
+const getAllGenresInUpperCase = books.map((book) => book.genre.toUpperCase());
 // 1. Створити масив назв книжок, де всі слова в назві починаються з великої
 //    літери.
+const getCapitalizedBookTitles = books.map((book) =>
+  book.title
+    .split(" ")
+    .map((word) =>
+      word.length > 0 ? word[0].toUpperCase() + word.slice(1) : word
+    )
+    .join(" ")
+);
 // 1. Створити масив об'єктів, що містять лише автора та рік видання кожної книжки.
 // 1. Створити масив цін книжок, конвертованих з доларів у євро (курс 1 долар =
 //    0.85 євро).
