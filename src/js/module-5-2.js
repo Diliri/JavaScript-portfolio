@@ -1656,15 +1656,37 @@ const getCapitalizedBookTitles = books.map((book) =>
     .join(" ")
 );
 // 1. Створити масив об'єктів, що містять лише автора та рік видання кожної книжки.
+const getBookAuthorAndYear = books.map((book) => ({
+  author: book.author,
+  year: book.year,
+}));
 // 1. Створити масив цін книжок, конвертованих з доларів у євро (курс 1 долар =
 //    0.85 євро).
+const getBooksPricesInEur = books.map((book) =>
+  Number((book.price * 0.85).toFixed(2))
+);
 // 1. Створити масив назв книжок з доданим в кінці рядком "(Special Edition)".
+const getSpecialEditionTitles = books.map(
+  (book) => `${book.title} (Special Edition)`
+);
 // 1. Створити масив об'єктів, де кожна книжка буде мати нове поле `shortTitle`, що
 //    містить тільки перше слово з назви.
+const addShortTitle = books.map((book) => ({
+  ...book,
+  shortTitle: book.title.split(" ")[0],
+}));
 // 1. Створити масив об'єктів, де кожна книжка буде мати нове поле `description`,
 //    що містить рядок "Ця книга від автора [author] була видана у [year] році".
+const addDescription = books.map((book) => ({
+  ...book,
+  description: `Ця книга від автора ${book.author} була видана у ${book.year} році`,
+}));
 // 1. Створити масив об'єктів, що містять лише назву та жанр кожної книжки, де жанр
 //    записаний у нижньому регістрі.
+const getTitleWithGenre = books.map((book) => ({
+  title: book.title,
+  genre: book.genre.toLowerCase(),
+}));
 
 // ---
 
