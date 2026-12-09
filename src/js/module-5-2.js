@@ -1691,20 +1691,54 @@ const getTitleWithGenre = books.map((book) => ({
 // ---
 
 // 1. Відсортувати книги за роком видання від найдавнішого до найновішого.
+const sortBooksByYear = books.toSorted(
+  //якщо a менше за b, різниця від'ємна, тож a стоїть перед b
+  (a, b) => a.year - b.year
+);
 // 1. Відсортувати книги за ціною від найнижчої до найвищої.
+const sortBooksByPrice = books.toSorted(
+  //якщо a менше за b, різниця від'ємна, тож a стоїть перед b
+  (a, b) => a.price - b.price
+);
 // 1. Відсортувати книги за рейтингом від найнижчого до найвищого.
+const sortBooksByRating = books.toSorted(
+  //якщо a менше за b, різниця від'ємна, тож a стоїть перед b
+  (a, b) => a.rating - b.rating
+);
 // 1. Відсортувати книги за назвою у алфавітному порядку (від А до Я).
+const sortBooksByTitlesAZ = books.toSorted((a, b) =>
+  a.title.localeCompare(b.title)
+);
 // 1. Відсортувати книги за автором у зворотньому алфавітному порядку (від Z до A).
+const sortBooksByAuthorZA = books.toSorted((a, b) =>
+  b.author.localeCompare(a.author)
+);
 // 1. Відсортувати книги за жанром у алфавітному порядку, але книги одного жанру за
 //    назвою у зворотньому алфавітному порядку.
+const sortBooksByGenresAZandTitlesZA = books.toSorted((a, b) => {
+  const genreComparison = a.genre.localeCompare(b.genre);
+  // Якщо в двох книг жанр однаковий (genreCompare === 0), компаратор має перейти до порівняння за назвою у зворотному порядку: b.title.localeCompare(a.title)
+  // if (genreComparison !== 0) { return genreComparison; }
+  // Якщо жанри різні (genreComparison не дорівнює 0), ми вже знаємо правильний порядок за жанром і одразу повертаємо це число — до назв книг навіть не доходимо.
+  if (genreComparison !== 0) {
+    return genreComparison;
+  }
+  return b.title.localeCompare(a.title);
+});
 // 1. Відсортувати книги за назвою у алфавітному порядку, але книги з однаковою
 //    назвою за автором у зворотньому алфавітному порядку.
+const sortBooksByTitleAZandAuthorZA = books.toSorted((a, b) => {
+  const titleComparison = a.title.localeCompare(b.title);
+  if (titleComparison !== 0) {
+    return titleComparison;
+  }
+  return b.author.localeCompare(a.author);
+});
 // 1. Відсортувати книги за ціною, але спочатку розташувати ті, які коштують менше
 //    10 доларів, потім решту.
 // 1. Відсортувати книги за рейтингом, але спочатку розташувати ті, які мають
 //    рейтинг 4.8 і вище, потім решту.
 // 1. Відсортувати книги спочатку за жанром, а потім за роком видання.
-
 // ---
 
 // 1. Отримати всі книги, видані після 2000 року та відсортувати їх за рейтингом
