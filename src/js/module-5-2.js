@@ -1736,9 +1736,37 @@ const sortBooksByTitleAZandAuthorZA = books.toSorted((a, b) => {
 });
 // 1. Відсортувати книги за ціною, але спочатку розташувати ті, які коштують менше
 //    10 доларів, потім решту.
+const sortBooksByPriceUnder10First = books.toSorted((a, b) => {
+  const aIsCheap = a.price < 10 ? 0 : 1;
+  const bIsCheap = b.price < 10 ? 0 : 1;
+
+  if (aIsCheap !== bIsCheap) {
+    return aIsCheap - bIsCheap;
+  }
+
+  return a.price - b.price;
+});
+//Чому зручний трюк з 0 і 1 (aIsCheap, aIsTopRated)
+// Ми присвоюємо потрібній групі 0, а решті — 1. Різниця 0 - 1 дає -1 (група 0 йде першою),
+// а всередині кожної групи далі спрацьовує звичайне порівняння значень.
 // 1. Відсортувати книги за рейтингом, але спочатку розташувати ті, які мають
 //    рейтинг 4.8 і вище, потім решту.
+const sortBooksByHighRatingFirst = books.toSorted((a, b) => {
+  const aIsTopRated = a.rating >= 4.8 ? 0 : 1;
+  const bIsTopRated = b.rating >= 4.8 ? 0 : 1;
+
+  if (aIsTopRated !== bIsTopRated) {
+    return aIsTopRated - bIsTopRated;
+  }
+
+  return b.rating - a.rating;
+});
 // 1. Відсортувати книги спочатку за жанром, а потім за роком видання.
+const sortBookByGenreAndYear = books
+  .toSorted((a, b) => a.year - b.year)
+  .toSorted((a, b) => {
+    a.genre.localeCompare(b.genre);
+  });
 // ---
 
 // 1. Отримати всі книги, видані після 2000 року та відсортувати їх за рейтингом
