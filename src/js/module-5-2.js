@@ -1749,6 +1749,7 @@ const sortBooksByPriceUnder10First = books.toSorted((a, b) => {
 //Чому зручний трюк з 0 і 1 (aIsCheap, aIsTopRated)
 // Ми присвоюємо потрібній групі 0, а решті — 1. Різниця 0 - 1 дає -1 (група 0 йде першою),
 // а всередині кожної групи далі спрацьовує звичайне порівняння значень.
+
 // 1. Відсортувати книги за рейтингом, але спочатку розташувати ті, які мають
 //    рейтинг 4.8 і вище, потім решту.
 const sortBooksByHighRatingFirst = books.toSorted((a, b) => {
@@ -1771,12 +1772,36 @@ const sortBookByGenreAndYear = books
 
 // 1. Отримати всі книги, видані після 2000 року та відсортувати їх за рейтингом
 //    від найвищого до найнижчого, повернути лише назви.
+const sortNewRatedBooks = books
+  .filter((book) => book.year > 2000)
+  .toSorted((a, b) => {
+    b.rating - a.rating;
+  })
+  .map((book) => book.title);
 // 1. Отримати всі книги, автором яких є 'Fyodor Dostoevsky', відсортувати їх за
 //    роком видання від найдавнішого до найновішого та вивести перші 5 книг.
+const firstFiveDostoevskyBooks = books
+  .filter((book) => book.author === "Fyodor Dostoevsky")
+  .toSorted((a, b) => {
+    a.year - b.year;
+  })
+  .slice(0, 5);
 // 1. Отримати всі книги з ціною меншою ніж 10 доларів, відсортувати їх за ціною
 //    від найнижчої до найвищої та вивести назви книг.
+const sortAllCheapBooks = books
+  .filter((book) => book.price < 10)
+  .toSorted((a, b) => a.price - b.price)
+  .map((book) => book.title);
 // 1. Отримати всі книги з рейтингом 4.8 і вище, відсортувати їх за автором у
 //    зворотньому алфавітному порядку та вивести авторів унікальних книг.
+const topRatedAuthors = [
+  ...new Set(
+    books
+      .filter((book) => book.rating >= 4.8)
+      .toSorted((a, b) => b.author.localeCompare(a.author))
+      .map((book) => book.author)
+  ),
+];
 // 1. Отримати всі книги жанру 'Romance' з ціною меншою ніж 8 доларів та
 //    відсортувати їх за рейтингом від найвищого до найнижчого.
 // 1. Отримати всі книги, видані до 1900 року, відсортувати їх за рейтингом від
