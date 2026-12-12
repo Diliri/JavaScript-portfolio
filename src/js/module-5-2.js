@@ -1804,15 +1804,38 @@ const topRatedAuthors = [
 ];
 // 1. Отримати всі книги жанру 'Romance' з ціною меншою ніж 8 доларів та
 //    відсортувати їх за рейтингом від найвищого до найнижчого.
+const findCheapRomanceBooks = books
+  .filter((book) => book.genre === "Romance" && book.price < 8)
+  .toSorted((a, b) => b.rating - a.rating);
 // 1. Отримати всі книги, видані до 1900 року, відсортувати їх за рейтингом від
 //    найвищого до найнижчого та вивести першу книгу.
+const findFirstOldRatedBook = books
+  .filter((book) => book.year < 1900)
+  .toSorted((a, b) => b.rating - a.rating)
+  .slice(0, 1);
 // 1. Отримати всі книги, що містять слово 'and' у назві, відсортувати їх за роком
 //    видання від найдавнішого до найновішого та вивести останню книгу.
+const findNewestBookWithWordANDinTitle = books
+  .filter((book) => book.title.includes(" and "))
+  .toSorted((a, b) => a.year - b.year)
+  .slice(-1);
 // 1. Отримати всі книги, автором яких є 'J.R.R. Tolkien', відсортувати їх за
 //    рейтингом від найвищого до найнижчого та вивести середній рейтинг.
+const tolkienSortedBooks = books
+  .filter((book) => book.author === "J.R.R. Tolkien")
+  .toSorted((a, b) => b.rating - a.rating);
+
+const findAverageRatingTolkiensBooks =
+  tolkienSortedBooks.length > 0
+    ? tolkienSortedBooks.reduce((sum, book) => sum + book.rating, 0) /
+      tolkienSortedBooks.length
+    : 0;
 // 1. Отримати всі книги жанру 'Historical' з рейтингом вище 4.7, відсортувати їх
 //    за роком видання від найдавнішого до найновішого та вивести останні 3 книги.
-
+const findNewestRatedHistoricalBooks = books
+  .filter((book) => book.genre === "Historical" && book.rating > 4.7)
+  .toSorted((a, b) => a.year - b.year)
+  .slice([-3]);
 //?===================================================================
 //?===================================================================
 //?===================================================================
