@@ -2046,36 +2046,78 @@ const cars = [
 ];
 
 // 1. Знайти авто заданого кольору
+const findCarsByColor = (carsList, color) =>
+  carsList.filter(
+    (car) => car.color.toLowerCase() === color.trim().toLowerCase()
+  );
 // 2. Знайти усі спорткари
+const findAllSportCars = cars.filter((car) => car.isSportCar);
 // 3. Знайти авто 2022 року
+const findAll2022Cars = cars.filter((car) => car.year === 2022);
 // 4. Знайти авто певної марки
+const findCarsByBrand = (carsList, brand) =>
+  carsList.filter(
+    (car) => car.brand.toLowerCase() === brand.trim().toLowerCase()
+  );
 // 5. Знайти авто дорожче заданої ціни
+const findMoreExpensiveCars = (carsList, minPrice) =>
+  carsList.filter((car) => car.price > Number(minPrice));
 // 6. Знайти авто заданого типу
+const findCarsByType = (carsList, type) =>
+  carsList.filter(
+    (car) => car.type.toLowerCase() === type.trim().toLowerCase()
+  );
 // 7. Знайти авто з кількістю більше ніж задане значення
+const findMoreCars = (carsList, minAmount) =>
+  carsList.filter((car) => car.amount > Number(minAmount));
 // 8. Знайти авто, випущені після 2018 року
+const findAllCarsAfter2018 = cars.filter((car) => car.year > 2018);
 // 9. Знайти авто, випущені до 2015 року
+const findAllCarsBefore2015 = cars.filter((car) => car.year < 2015);
 // 10. Знайти авто, ціна яких в межах від 20000 до 40000
+const findAllCarsBetween20kAnd40k = cars.filter(
+  (car) => car.price > 20000 && car.price < 40000
+);
 // 11. Знайти всі авто, які не є спортивними
+const findAllNoneSportCars = cars.filter((car) => !car.isSportCar);
 // 12. Знайти всі авто чорного кольору
+const findAllBlackCars = cars.filter((car) => car.color === "Black");
 // 13. Знайти всі автомобілі марки 'BMW'
+const findAllBMWCars = cars.filter((car) => car.brand === "BMW");
 // 14. Знайти всі авто типу 'SUV'
+const findAllSUVCars = cars.filter((car) => car.type === "SUV");
 // 15. Знайти всі авто, що мають ціну менше ніж 30000
+const findAllCarsLess30k = cars.filter((car) => car.price < 30000);
 // 16. Знайти всі авто, що мають ціну більше ніж 50000
+const findAllCarsBigger50k = cars.filter((car) => car.price > 50000);
 // 17. Знайти всі авто, випущені після 2021 року
+const findAllCarsAfter2021 = cars.filter((car) => car.year > 2021);
 // 18. Знайти всі авто марки 'Audi'
+const findAllAudiCars = cars.filter((car) => car.brand === "Audi");
 // 19. Знайти всі авто, що мають кількість більше 2
+const findCarsMoreThan2 = cars.filter((car) => car.amount > 2);
 // 20. Знайти всі авто червоного кольору
+const findAllRedCars = cars.filter((car) => car.color === "Red");
 // 21. Знайти всі авто, які є седанами
+const findAllSedanCars = cars.filter((car) => car.type === "Sedan");
 // 22. Знайти всі авто марки 'Mercedes'
+const findAllMercedesCars = cars.filter((car) => car.brand === "Mercedes");
 // 23. Знайти всі авто, які не є седанами
+const findAllNoneSedanCars = cars.filter((car) => car.type !== "Sedan");
 // 24. Знайти всі авто, випущені в 2020 році
+const findAll2020Cars = cars.filter((car) => car.year === 2020);
 // 25. Знайти всі авто марки 'Tesla'
+const findAllTeslaCars = cars.filter((car) => car.brand === "Tesla");
 // 26. Знайти всі авто, що мають кількість менше 5
+const findCarsLessThan5 = cars.filter((car) => car.amount < 5);
 // 27. Знайти всі авто, що мають ціну більше ніж 25000
+const findAllCarsBigger25k = cars.filter((car) => car.price > 25000);
 // 28. Знайти всі авто марки 'Lexus'
+const findAllLexusCars = cars.filter((car) => car.brand === "Lexus");
 // 29. Знайти всі авто, випущені до 2017 року
+const findAllCarsBefore2017 = cars.filter((car) => car.year < 2017);
 // 30. Знайти всі авто білого кольору
-
+const findAllWhiteCars = cars.filter((car) => car.color === "white");
 // ---
 
 // 1. Знайти авто заданого кольору
