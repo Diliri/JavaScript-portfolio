@@ -2085,13 +2085,9 @@ const findAllBlackCars = cars.filter(
   (car) => car.color.toLowerCase() === "black"
 );
 // 13. Знайти всі автомобілі марки 'BMW'
-const findAllBMWCars = cars.filter(
-  (car) => car.brand.toLowerCase() === "bmw"
-);
+const findAllBMWCars = cars.filter((car) => car.brand.toLowerCase() === "bmw");
 // 14. Знайти всі авто типу 'SUV'
-const findAllSUVCars = cars.filter(
-  (car) => car.type.toLowerCase() === "suv"
-);
+const findAllSUVCars = cars.filter((car) => car.type.toLowerCase() === "suv");
 // 15. Знайти всі авто, що мають ціну менше ніж 30000
 const findAllCarsLess30k = cars.filter((car) => car.price < 30000);
 // 16. Знайти всі авто, що мають ціну більше ніж 50000
@@ -2105,9 +2101,7 @@ const findAllAudiCars = cars.filter(
 // 19. Знайти всі авто, що мають кількість більше 2
 const findCarsMoreThan2 = cars.filter((car) => car.amount > 2);
 // 20. Знайти всі авто червоного кольору
-const findAllRedCars = cars.filter(
-  (car) => car.color.toLowerCase() === "red"
-);
+const findAllRedCars = cars.filter((car) => car.color.toLowerCase() === "red");
 // 21. Знайти всі авто, які є седанами
 const findAllSedanCars = cars.filter(
   (car) => car.type.toLowerCase() === "sedan"
@@ -2232,8 +2226,7 @@ const hasCarOfColor = (color) =>
   );
 
 // Перевірити, чи є хоч одна машина певного року
-const hasCarOfYear = (year) =>
-  cars.some((car) => car.year === Number(year));
+const hasCarOfYear = (year) => cars.some((car) => car.year === Number(year));
 
 // Перевірити, чи всі авто є спорткарами
 const isAllSportCars = cars.every((car) => car.isSportCar);
@@ -2263,13 +2256,33 @@ const first2022CarIndex = cars.findIndex((car) => car.year === 2022);
 
 // 1. Знайти всі машини з ціною вище 50000 і відсортувати їх за роком випуску від
 //    нових до старих.
+const findAndSortCarsBigger50k = cars
+  .filter((car) => car.price > 50000)
+  .toSorted((a, b) => b.year - a.year);
 // 1. Створити новий масив, що містить лише моделі доступних для продажу машин.
-// 1. Знайти першу машину, яка не є спортивною та має кількість на на складі більше
+const findAllAvailableCars = cars
+  .filter((car) => car.amount > 0)
+  .map((car) => car.model);
+// 1. Знайти першу машину, яка не є спортивною та має кількість на складі більше
 //    0, потім повернути її колір.
+const firstNoneSportAndAvailableCar = cars.find(
+  (car) => !car.isSportCar && car.amount > 0
+);
+const firstNoneSportAvailableCarColor = firstNoneSportAndAvailableCar
+  ? firstNoneSportAndAvailableCar.color
+  : null;
 // 1. Порахувати загальну вартість всіх машин з кількістю на складі більше 2 і
 //    ціною менше 40 000.
+const totalValueFilteredCars = cars
+  .filter((car) => car.amount > 2 && car.price < 40000)
+  .reduce((sum, car) => sum + car.price * car.amount, 0);
 // 1. Знайти всі машини певного типу (наприклад, SUV), відсортувати їх за роком
-//    випуску від старих до нових і повернути масив тільки зі своїми моделями.
+//    випуску від старих до нових і повернути масив тільки зі своїми моделями
+const getModelsByTypeSortedByYearAsc = (targetType = "SUV") =>
+  cars
+    .filter((car) => car.type.toLowerCase() === targetType.trim().toLowerCase())
+    .toSorted((a, b) => a.year - b.year)
+    .map((car) => car.model);
 // 1. Знайти всі спортивні машини з ціною вище 60000, відсортувати їх за спаданням
 //    ціни і повернути масив, що містить лише бренди та моделі цих машин.
 // 1. Знайти всі машини заданого кольору (наприклад, "Blue") та року випуску після
