@@ -2285,22 +2285,55 @@ const getModelsByTypeSortedByYearAsc = (targetType = "SUV") =>
     .map((car) => car.model);
 // 1. Знайти всі спортивні машини з ціною вище 60000, відсортувати їх за спаданням
 //    ціни і повернути масив, що містить лише бренди та моделі цих машин.
+const expensiveSportCarBrandsAndModels = cars
+  .filter((car) => car.isSportCar && car.price > 60000)
+  .toSorted((a, b) => b.price - a.price)
+  .map((car) => ({ brand: car.brand, model: car.model }));
 // 1. Знайти всі машини заданого кольору (наприклад, "Blue") та року випуску після
 //    2020, відсортувати їх за зростанням ціни та повернути масив, що містить лише
 //    моделі цих машин та ціну.
-// 1. Повернути масив, що містить лише кольори доступних для прродажу машин, та
-//    зробити щоб колір не повторювався дівчі.
+const getFilteredModelsAndPrices = (carsList, targetColor = "Blue") =>
+  carsList
+    .filter(
+      (car) =>
+        car.color.toLowerCase() === targetColor.trim().toLowerCase() &&
+        car.year > 2020
+    )
+    .toSorted((a, b) => a.price - b.price)
+    .map((car) => ({ model: car.model, price: car.price }));
+// 1. Повернути масив, що містить лише кольори доступних для продажу машин, та
+//    зробити щоб колір не повторювався двічі.
+const uniqueAvailableCarColors = [
+  ...new Set(cars.filter((car) => car.amount > 0).map((car) => car.color)),
+];
 // 1. Знайти індекс першої машини з ціною менше 20000 та повернути масив, що
 //    містить тільки бренди та моделі машин після знайденої.
+const firstCheapCarIndex = cars.findIndex((car) => car.price < 20000);
+const brandsAndModelsAfterFirstCheapCar =
+  firstCheapCarIndex !== -1
+    ? cars
+        .slice(firstCheapCarIndex + 1)
+        .map((car) => ({ brand: car.brand, model: car.model }))
+    : [];
 // 1. Знайти всі машини з ціною між 40000 та 60000, відсортувати їх за роком
 //    випуску від нових до старих і повернути масив, що містить тільки моделі цих
 //    машин.
+const getModelOfACarBigger40kLess60k = cars
+  .filter((car) => car.price > 40000 && car.price < 60000)
+  .toSorted((a, b) => b.year - a.year)
+  .map((car) => car.model);
 // 1. Перевірити, чи є хоч одна машина з кількістю на складі більше 5 і ціною вище
 //    70 000.
+const hasHighStockExpensiveCar = cars.some(
+  (car) => car.amount > 5 && car.price > 70000
+);
 // 1. Знайти всі машини, у яких кількість на складі більша за 0, відсортувати їх по
 //    спаданню кількості та повернути масив, що містить тільки бренди та моделі цих
 //    машин.
-
+const availableCarsByAmountDesc = cars
+  .filter((car) => car.amount > 0)
+  .toSorted((a, b) => b.amount - a.amount)
+  .map((car) => ({ brand: car.brand, model: car.model }));
 //?===================================================================
 //?===================================================================
 //?===================================================================
