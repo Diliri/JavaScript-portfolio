@@ -2873,12 +2873,23 @@ const users2 = [
 ];
 
 // 1. Знайти користувачів віком від 25 до 40 років.
+const findUsersFrom25To40Years = users.filter(
+  (user) => user.age >= 25 && user.age <= 40
+);
 // 1. Знайти всіх користувачів із активним статусом.
+const getActiveUsers = users.filter((user) => user.isActive);
 // 1. Порахувати кількість користувачів молодше 30 років.
+const countAllYoungUsers = users.filter((user) => user.age < 30).length;
 // 1. Відсортувати користувачів віком від старшого до молодшого.
+const sortByUsersAge = users.toSorted((a, b) => b.age - a.age);
 // 1. Знайти користувачів з електронною поштою на домені gmail.com.
+const getGmailUsers = users.filter((user) =>
+  user.email.trim().toLowerCase().endsWith("@gmail.com")
+);
 // 1. Знайти всіх жінок серед користувачів.
+const getAllFemale = users.filter((user) => user.gender === "Female");
 // 1. Порахувати кількість неактивних користувачів.
+const countAllUnactiveUsers = users.filter((user) => !user.isActive).length;
 // 1. Відсортувати користувачів на прізвище в алфавітному порядку.
 // 1. Знайти користувача з найбільшим віком.
 // 1. Перевірити, чи є хоча б один користувач із прізвищем "Johnson".
