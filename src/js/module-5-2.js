@@ -2694,9 +2694,26 @@ const findAllUsersStartsWithS = users.filter((user) =>
 // 1. Відсортувати користувачів за віком (від молодшого до старшого).
 const sortAllUsersByAge = users.toSorted((a, b) => a.age - b.age);
 // 1. Знайти всіх користувачів електронної пошти на домені yahoo.com.
+const findAllYahooUsers = users.filter((user) =>
+  user.email.trim().toLowerCase().endsWith("@yahoo.com")
+);
 // 1. Знайти користувача з найменшим віком.
+const youngestUser = users.toSorted((a, b) => a.age - b.age).at(0);
 // 1. Перевірити, чи є хоча б один користувач з ім'ям John.
+const hasJohnUser = users.some(
+  (user) => user.firstName.trim().toLowerCase() === "john"
+);
 // 1. Створити новий масив, що містить лише прізвища користувачів.
+const getAllLastNames = [...new Set(users.map((user) => user.lastName))];
 // 1. Створити масив з інформацією про користувачів як рядкових описів.
+const usersDescriptions = users.map(
+  (user) =>
+    `${user.firstName} ${user.lastName} (${user.gender}, ${user.age} y.o.) — ${
+      user.email
+    }, ${user.isActive ? "active" : "inactive"}`
+);
 // 1. Знайти індекс користувача з активним статусом і віком більшим або рівним 40
 //    років.
+const findIndexOfFirstActive40agedUser = users.findIndex(
+  (user) => user.isActive && user.age >= 40
+);
