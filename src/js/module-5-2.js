@@ -2674,11 +2674,25 @@ const getAllNames = users.map((user) => user.firstName);
 const getAllUsersToJSON = users.map((user) => JSON.stringify(user));
 const usersAsJSON = JSON.stringify(users, null, 2);
 // 1. Знайти індекс першого користувача під назвою "Jane".
+const findIndexOfFirstJane = users.findIndex(
+  (user) => user.firstName === "Jane"
+);
 // 1. Знайти всіх користувачів чоловічої статі віком від 30 до 50 років.
+const findAllMiddleAgedMale = users.filter(
+  (user) => user.gender === "Male" && user.age >= 30 && user.age <= 50
+);
 // 1. Порахувати загальну кількість користувачів.
+const allUsers = users.length;
 // 1. Знайти всіх користувачів з активним статусом та віком старше 25 років.
+const findAllActiveAndYoungUsers = users.filter(
+  (user) => user.isActive && user.age > 25
+);
 // 1. Знайти користувачів із прізвищем, що починається на букву "S".
+const findAllUsersStartsWithS = users.filter((user) =>
+  user.lastName.startsWith("S")
+);
 // 1. Відсортувати користувачів за віком (від молодшого до старшого).
+const sortAllUsersByAge = users.toSorted((a, b) => a.age - b.age);
 // 1. Знайти всіх користувачів електронної пошти на домені yahoo.com.
 // 1. Знайти користувача з найменшим віком.
 // 1. Перевірити, чи є хоча б один користувач з ім'ям John.
