@@ -46,7 +46,7 @@ const phonebook = {
     return this.contacts;
   },
   generateId() {
-    return "_" + Math.random().toString(36).substr(2, 9);
+    return "_" + Math.random().toString(36).substring(2, 9);
   },
   getDate() {
     return Date.now();
@@ -77,7 +77,43 @@ console.log(
 // - `mult()` - перемножує збережені значення та повертає результат.
 
 // ```js
-const calculator = {};
+const calculator = {
+  nums: [],
+  read(...nums) {
+    this.nums = nums;
+  },
+  add() {
+    return this.nums.reduce((sum, item) => sum + item, 0);
+  },
+  product() {
+    return this.nums.length
+      ? this.nums.reduce((acc, item) => acc * item, 1)
+      : 0;
+  },
+};
+
+calculator.read(2, 3, 4);
+console.log(calculator.add()); // 9
+console.log(calculator.product()); // 24
+
+// const calculator = {
+//   a: 0,
+//   b: 0,
+//   read(a, b) {
+//     this.a = a;
+//     this.b = b;
+//   },
+//   add() {
+//     return this.a + this.b;
+//   },
+//   mult() {
+//     return this.a * this.b;
+//   },
+// };
+
+// calculator.read(3, 5);
+// console.log(calculator.add());  // 8
+// console.log(calculator.mult()); // 15
 // ```
 
 // # Codewars
