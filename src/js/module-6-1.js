@@ -119,6 +119,30 @@ console.log(calculator.product()); // 24
 // # Codewars
 
 // 1. [Kata](https://www.codewars.com/kata/5983cba828b2f1fd55000114)
+// Create a method that takes an array/list as an input, and outputs the index at which the sole odd number is located.
+
+// This method should work with arrays with negative numbers. If there are no odd numbers in the array, then the method should output -1.
+
+//Найпростіший варіант у JavaScript — використати findIndex, який одразу повертає індекс знайденого елемента, а якщо нічого не знайдено — автоматично повертає -1:
+function oddOne(arr) {
+  return arr.findIndex((item) => Math.abs(item) % 2 !== 0);
+}
+
+// Об'єктний підхід
+// const oddOne = {
+//   nums: [],
+//   read(nums) {
+//     this.nums = Array.isArray(nums) ? nums : [];
+//   },
+//   findOddOne() {
+//     return this.nums.findIndex((item) => Math.abs(item) % 2 !== 0);
+//   },
+// };
+
+oddOne([2, 4, 6, 7, 10]); // 3
+oddOne([2, 16, 98, 10, 13, 78]); // 4
+oddOne([4, -8, 98, -12, -7, 90, 100]); // 4
+oddOne([2, 4, 6, 8]); // -1
 // 1. [Kata](https://www.codewars.com/kata/5848565e273af816fb000449)
 // 1. [Kata](https://www.codewars.com/kata/581e014b55f2c52bb00000f8)
 // 1. [Kata](https://www.codewars.com/kata/59df2f8f08c6cec835000012)
