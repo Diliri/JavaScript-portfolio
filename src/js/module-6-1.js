@@ -144,6 +144,40 @@ oddOne([2, 16, 98, 10, 13, 78]); // 4
 oddOne([4, -8, 98, -12, -7, 90, 100]); // 4
 oddOne([2, 4, 6, 8]); // -1
 // 1. [Kata](https://www.codewars.com/kata/5848565e273af816fb000449)
+// You need to encrypt each word in the message using the following rules:
+// The first letter must be converted to its ASCII code.
+// The second letter must be switched with the last letter
+// Об'єктний підхід
+const encrypt = {
+  letters: [],
+  read(word) {
+    this.letters = word.split("");
+  },
+  encryptWord() {
+    if (this.letters.length === 0) return "";
+    const firstCode = this.letters[0].charCodeAt(0);
+    if (this.letters.length === 1) {
+      return String(firstCode);
+    }
+    const rest = this.letters.slice(1);
+    if (rest.length > 1) {
+      const lastIndex = rest.length - 1;
+      [rest[0], rest[lastIndex]] = [rest[lastIndex], rest[0]]; // це destructuring assignment, а не масив!
+    }
+    return `${firstCode}${rest.join("")}`;
+  },
+  encryptMessage(message) {
+    return message
+      .split(" ")
+      .map((word) => {
+        this.read(word);
+        return this.encryptWord();
+      })
+      .join(" ");
+  },
+};
+
+console.log(encrypt.encryptMessage("Hello world")); // "72olle 119drlo"
 // 1. [Kata](https://www.codewars.com/kata/581e014b55f2c52bb00000f8)
 // 1. [Kata](https://www.codewars.com/kata/59df2f8f08c6cec835000012)
 // 1. [Kata](https://www.codewars.com/kata/5514e5b77e6b2f38e0000ca9)
