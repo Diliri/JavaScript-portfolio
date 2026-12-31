@@ -179,6 +179,51 @@ const encrypt = {
 
 console.log(encrypt.encryptMessage("Hello world")); // "72olle 119drlo"
 // 1. [Kata](https://www.codewars.com/kata/581e014b55f2c52bb00000f8)
+// You are given a secret message you need to decipher. Here are the things you need to know to decipher it:
+
+// For each word:
+
+// the second and the last letter is switched (e.g. Hello becomes Holle)
+// the first letter is replaced by its character code (e.g. H becomes 72)
+// there are no special characters used, only letters and spaces
+// words are separated by a single space
+// there are no leading or trailing spaces
+const decrypt = {
+  words: [],
+  read(sentence) {
+    this.words = sentence.split(" ");
+  },
+  decryptWord() {
+    if (this.words.length === 0) return "";
+
+    return this.words
+      .map((word) => {
+        const charCode = Number.parseInt(word, 10);
+        if (Number.isNaN(charCode)) return word;
+
+        const firstChar = String.fromCharCode(charCode);
+        const codeLength = String(charCode).length;
+        const restLetters = word.slice(codeLength).split("");
+
+        if (restLetters.length > 1) {
+          const lastIndex = restLetters.length - 1;
+          [restLetters[0], restLetters[lastIndex]] = [
+            restLetters[lastIndex],
+            restLetters[0], // деструктуризація
+          ];
+        }
+
+        return firstChar + restLetters.join("");
+      })
+      .join(" ");
+  },
+  decryptMessage(message) {
+    this.read(message);
+    return this.decryptWord();
+  },
+};
+
+console.log(decrypt.decryptMessage("72olle 119drlo")); // "Hello world"
 // 1. [Kata](https://www.codewars.com/kata/59df2f8f08c6cec835000012)
 // 1. [Kata](https://www.codewars.com/kata/5514e5b77e6b2f38e0000ca9)
 // 1. [Kata](https://www.codewars.com/kata/5783ef69202c0ee4cb000265)
