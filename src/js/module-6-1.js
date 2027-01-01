@@ -225,6 +225,46 @@ const decrypt = {
 
 console.log(decrypt.decryptMessage("72olle 119drlo")); // "Hello world"
 // 1. [Kata](https://www.codewars.com/kata/59df2f8f08c6cec835000012)
+// John has invited some friends. His list is:
+
+// s = "Fred:Corwill;Wilfred:Corwill;Barney:Tornbull;Betty:Tornbull;Bjon:Tornbull;Raphael:Corwill;Alfred:Corwill";
+// Could you make a program that
+
+// makes this string uppercase
+// gives it sorted in alphabetical order by last name.
+// When the last names are the same, sort them by first name. Last name and first name of a guest come in the result between parentheses separated by a comma.
+
+// So the result of function meeting(s) will be:
+
+// "(CORWILL, ALFRED)(CORWILL, FRED)(CORWILL, RAPHAEL)(CORWILL, WILFRED)(TORNBULL, BARNEY)(TORNBULL, BETTY)(TORNBULL, BJON)"
+const guestRegistry = {
+  guests: [],
+
+  parse(listGuests) {
+    this.guests = listGuests
+      .toUpperCase()
+      .split(";")
+      .map((guest) => {
+        const [firstName, lastName] = guest.split(":");
+        return { firstName, lastName };
+      });
+    return this; // зручно для ланцюжків викликів
+  },
+
+  formatSorted() {
+    return this.guests
+      .map(({ firstName, lastName }) => `(${lastName}, ${firstName})`)
+      .toSorted() // .sort() теж можна використати, бо  .map перед цим уже створив копію масиву
+      .join("");
+  },
+};
+
+const s =
+  "Fred:Corwill;Wilfred:Corwill;Barney:Tornbull;Betty:Tornbull;Bjon:Tornbull;Raphael:Corwill;Alfred:Corwill";
+
+const result = guestRegistry.parse(s).formatSorted();
+console.log(result);
+// "(CORWILL, ALFRED)(CORWILL, FRED)(CORWILL, RAPHAEL)(CORWILL, WILFRED)(TORNBULL, BARNEY)(TORNBULL, BETTY)(TORNBULL, BJON)"
 // 1. [Kata](https://www.codewars.com/kata/5514e5b77e6b2f38e0000ca9)
 // 1. [Kata](https://www.codewars.com/kata/5783ef69202c0ee4cb000265)
 // 1. [Kata](https://www.codewars.com/kata/60cc93db4ab0ae0026761232)
